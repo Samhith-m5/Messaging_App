@@ -9,14 +9,12 @@ const PORT = process.env.PORT ?? 3000;
 // A host like Render sets PORT and needs the server reachable; locally it stays on this computer only.
 const HOST = process.env.PORT ? "0.0.0.0" : "127.0.0.1";
 const users = new Map(); // name -> { bundle, opks:[{id,pub}], queue:[], sse:res|null }
-const wire = new Set(); // demo pages watching what the relay receives
 
 const FILES = {
   "/": ["public/index.html", "text/html"],
   "/app.js": ["public/app.js", "text/javascript"],
   "/style.css": ["public/style.css", "text/css"],
   "/signal.js": ["signal.js", "text/javascript"],
-  "/demo": ["public/demo.html", "text/html"],
 };
 
 function json(res, code, body) {
@@ -77,22 +75,11 @@ http.createServer(async (req, res) => {
       return json(res, 200, { ok: true });
     }
     if (req.method === "POST" && req.url === "/send") {
-      const received = await body(req);
-      const { from, to, envelope } = received;
-      const seen = JSON.stringify(received); // the whole body, nothing filtered out
-      console.log("relay sees:", seen);
-      for (const w of wire) w.write(`data: ${seen}\n\n`);
+      const { from, to, envelope } = await body(req);
       const u = users.get(to);
       if (!u) return json(res, 404, { error: "no such user" });
       push(u, "msg", { from, envelope });
       return json(res, 200, { ok: true });
-    }
-    if (req.method === "GET" && urlPath === "/wire") {
-      res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache" });
-      res.flushHeaders();
-      wire.add(res);
-      req.on("close", () => wire.delete(res));
-      return;
     }
     if (req.method === "GET" && route === "/events") {
       const u = users.get(name);
@@ -108,5 +95,5 @@ http.createServer(async (req, res) => {
   } catch {
     json(res, 400, { error: "bad request" });
   }
-}).listen(PORT, HOST, () => // no auth, and /wire shows all traffic: public only when deployed on purpose
+}).listen(PORT, HOST, () => // no auth: public only when deployed on purpose
   console.log(`relay on http://${HOST}:${PORT}`));

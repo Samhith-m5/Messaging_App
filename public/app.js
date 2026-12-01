@@ -122,7 +122,3 @@ $("delete-chat").onclick = () => {
   renderMsgs();
   refreshPeople();
 };
-
-// ?name=X auto-joins, so the demo page can show several views at once
-const auto = new URLSearchParams(location.search).get("name");
-if (auto) { $("join-name").value = auto; $("join-form").requestSubmit(); }

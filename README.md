@@ -13,11 +13,6 @@ Open http://localhost:3000 in two browser windows, join with two names, and chat
 The layout works in phone-sized windows. The server only listens on this computer,
 and browsers allow WebCrypto only on HTTPS or localhost, so a real phone would need HTTPS.
 
-**Three-person demo:** open http://localhost:3000/demo to see Samhith's, Abhinay's
-and Lokesh's phones side by side. Each one generates its own keys, and you can type
-in any of them. The panel underneath shows what the relay receives on each send
-(the server also prints it to its console).
-
 ## Files
 
 - `signal.js` — the protocol: X3DH, Double Ratchet (forward secrecy, post-compromise
@@ -57,5 +52,5 @@ in any of them. The panel underneath shows what the relay receives on each send
 3. Open the `https://….onrender.com` URL it gives you; everyone uses that same link.
 
 Render sets `PORT`, which makes the server listen publicly. It has no login: anyone with
-the link can join under any name, and `/demo` shows who messages whom (never message text).
+the link can join under any name.
 Chats live only in each browser tab, and the free tier sleeps when idle, so restarts clear users.

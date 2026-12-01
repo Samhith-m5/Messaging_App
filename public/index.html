@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messages</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="join">
+    <div class="join-card">
+      <div class="join-icon">💬</div>
+      <h1>Messages</h1>
+      <p>End-to-end encrypted · X3DH + Double Ratchet</p>
+      <form id="join-form">
+        <input id="join-name" placeholder="Your name" maxlength="32" autocomplete="off" required>
+        <button>Start Messaging</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <aside id="sidebar">
+      <header><h1>Messages</h1><span id="me-name"></span></header>
+      <ul id="people"></ul>
+      <footer>🔒 Only you and the person you message can read what is sent.</footer>
+    </aside>
+    <main id="chat" class="empty">
+      <header>
+        <button id="back" aria-label="Back">‹</button>
+        <div class="avatar" id="peer-avatar"></div>
+        <div><div id="peer-name"></div><div class="sub">End-to-end encrypted</div></div>
+        <button id="delete-chat" aria-label="Delete chat" title="Delete chat">🗑</button>
+      </header>
+      <div id="msgs"><div id="placeholder">Select a conversation</div></div>
+      <form id="composer">
+        <input id="text" placeholder="iMessage" autocomplete="off">
+        <button id="send-btn" aria-label="Send">↑</button>
+      </form>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

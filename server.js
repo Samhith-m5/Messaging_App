@@ -5,7 +5,9 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-const PORT = 3000;
+const PORT = process.env.PORT ?? 3000;
+// A host like Render sets PORT and needs the server reachable; locally it stays on this computer only.
+const HOST = process.env.PORT ? "0.0.0.0" : "127.0.0.1";
 const users = new Map(); // name -> { bundle, opks:[{id,pub}], queue:[], sse:res|null }
 const wire = new Set(); // demo pages watching what the relay receives
 
@@ -106,5 +108,5 @@ http.createServer(async (req, res) => {
   } catch {
     json(res, 400, { error: "bad request" });
   }
-}).listen(PORT, "127.0.0.1", () => // this computer only: no auth, and /wire shows all traffic
-  console.log(`relay on http://localhost:${PORT}`));
+}).listen(PORT, HOST, () => // no auth, and /wire shows all traffic: public only when deployed on purpose
+  console.log(`relay on http://${HOST}:${PORT}`));

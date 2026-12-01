@@ -1,0 +1,10 @@
+{
+  "name": "e2ee-messages",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

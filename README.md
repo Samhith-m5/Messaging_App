@@ -49,3 +49,13 @@ in any of them. The panel underneath shows what the relay receives on each send
 - The server sees who messages whom, when, and each message's exact length.
 - No safety-number verification, so a malicious server could swap keys (MITM).
 - One device per user, one-to-one chats only.
+
+## Deploy on Render
+
+1. On render.com: **New → Web Service**, connect the `Messaging_App` GitHub repo.
+2. Runtime **Node**, build command `npm install`, start command `npm start`, free instance.
+3. Open the `https://….onrender.com` URL it gives you; everyone uses that same link.
+
+Render sets `PORT`, which makes the server listen publicly. It has no login: anyone with
+the link can join under any name, and `/demo` shows who messages whom (never message text).
+Chats live only in each browser tab, and the free tier sleeps when idle, so restarts clear users.
